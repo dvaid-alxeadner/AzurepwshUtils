@@ -73,6 +73,9 @@
                 "OI": "[parameters('oi_tag')]"
             },
             "name": "[parameters('serverName')]",
+            "identity": {
+                "type": "SystemAssigned"
+            },
             "properties": {
                 "version": "12.0",
                 "minimalTlsVersion": "1.2",
@@ -89,9 +92,6 @@
                     "location": "[resourceGroup().location]",
                     "tags": {},
                     "name": "[parameters('databaseName')]",
-                    "identity": {
-                        "type": "SystemAssigned"
-                    },
                     "properties": {
                         "collation": "[parameters('collation')]",
                         "maxSizeBytes": "[parameters('maxSizeBytes')]",
