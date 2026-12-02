@@ -2357,6 +2357,126 @@ try {
         $displayName = "308) Azure Cache for Redis Enterprise should use customer-managed keys for encrypting disk data"
         $Description = "Para cumplir la linea base de seguridad de Azure los Azure Cache For Redis deben tener habilitado el cifrado en reposo con llaves administradas por el cliente"
         ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/09aa11bb-87ec-409f-bf0b-49b7c1561a87" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Container registries should prevent cache rule creation
+        # Effect DENY
+        $policyName = "deny-cacherule-acr"
+        $displayName = "309) Container registries should prevent cache rule creation"
+        $Description = "Para cumplir la linea base de seguridad de Azure los Azure Container Registry deben prevenir la creación de reglas de cache"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/84497762-32b6-4ab3-80b6-732ea48b85a2" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Azure Front Door Standard or Premium (Plus WAF) should have resource logs enabled
+        # Effect AuditIfNotExists
+        $policyName = "audit-reslog-frontdoor"
+        $displayName = "310) Azure Front Door Standard or Premium (Plus WAF) should have resource logs enabled"
+        $Description = "Para cumplir la linea base de seguridad de Azure los Azure Front Door deben enviar los logs hacia un Log Analytics."
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/cd906338-3453-47ba-9334-2d654bf845af" $Description $policyName $scope $displayName "Y" "AuditIfNotExists"
+        
+        # Azure Web Application Firewall on Azure Front Door should have request body inspection enabled
+        # Effect DENY
+        $policyName = "deny-reqinsp-frontdoor"
+        $displayName = "311) Azure Web Application Firewall on Azure Front Door should have request body inspection enabled"
+        $Description = "Para cumplir la linea base de seguridad de Azure los Azure Front Door deben tener habilitada la inspeccion en el body de las peticiones."
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/4598f028-de1f-4694-8751-84dceb5f86b9" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Bot Protection should be enabled for Azure Front Door WAF
+        # Effect DENY
+        $policyName = "deny-botprot-frontdoor"
+        $displayName = "312) Bot Protection should be enabled for Azure Front Door WAF"
+        $Description = "Para cumplir la linea base de seguridad de Azure los Azure Front Door deben tener habilitada la proteccion contra bots."
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/27f7fb01-5fdb-44ad-954c-d582f8659533" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # The legacy Log Analytics extension should not be installed on virtual machines
+        # Effect DENY
+        $policyName = "deny-legext-loganaw"
+        $displayName = "313) The legacy Log Analytics extension should not be installed on virtual machines"
+        $Description = "Para cumplir la linea base de seguridad de las maquinas virtuales no deben tener instaladas extensiones legadas de log analytics"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/d2185817-5b7e-473c-aadd-9de6ac114280" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Public network access should be disabled for Azure File Sync
+        # Effect DENY
+        $policyName = "deny-filesync-pubaccess"
+        $displayName = "314) Public network access should be disabled for Azure File Sync"
+        $Description = "Para cumplir la linea base de seguridad de los Azure File Sync deben tener deshabilitado el acceso publico"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/21a8cd35-125e-4d13-b82d-2e19b7208bb7" $Description $policyName $scope $displayName "Y" "Deny"
+        
+        # Azure File Sync should use private link AuditIfNotExists
+        $policyName = "audit-filesync-plink"
+        $displayName = "315) Azure File Sync should use private link"
+        $Description = "Para cumplir la linea base de seguridad de los Azure File Sync deben estar conectados a una VNET"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/1d320205-c6a1-4ac6-873d-46224024e8e2" $Description $policyName $scope $displayName "Y" 
+
+        # Certificates using RSA cryptography should have the specified minimum key size
+        # Effect DENY
+        $mincertlen=3072
+        $policyName = "deny-keycertsize3072-kv"
+        $displayName = "316) Certificates using RSA cryptography should have the specified minimum key size"
+        $Description = "Para cumplir la linea base de seguridad de Azure las llaves RSA para uso en certificados deben tener un tamaño minimo de 3072 bytes"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/cee51871-e572-4576-855c-047c820360f0" $Description $policyName $scope $displayName $null "Deny" $mincertlen "minimumRSAKeySize"
+
+        # Certificates should have the specified maximum validity period
+        # Effect DENY
+        $maxmonths=12
+        $policyName = "deny-certexpiration-kv"
+        $displayName = "317) Certificates should have the specified maximum validity period"
+        $Description = "Para cumplir la linea base de seguridad de Azure los certificados en keyvault deben tener una expiracion maxima de 365 dias"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/0a075868-4c26-42ef-914c-5bc007359560" $Description $policyName $scope $displayName $null "Deny" $maxmonths "maximumValidityInMonths"
+
+        # App Service apps should disable SSH
+        # Effect DENY
+        $policyName = "deny-disablessh-webapp"
+        $displayName = "318) App Service apps should disable SSH"
+        $Description = "Para cumplir la linea base de seguridad de Azure las Web App deben tener SSH deshabilitado."
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/25255ddf-ef4f-4283-975a-5590ad111bba" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # App Service app slots should disable SSH
+        # Effect DENY
+        $policyName = "deny-dsblssh-webappslt"
+        $displayName = "319) App Service app slots should disable SSH"
+        $Description = "Para cumplir la linea base de seguridad de Azure las Web App slot deben tener SSH deshabilitado."
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/a88d589f-2b09-4b50-8998-9a4e71d7b746" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # App Service apps should enable outbound application traffic routing to Azure Virtual Network
+        # Effect DENY
+        $policyName = "deny-outvnet-webapp"
+        $displayName = "320) App Service apps should enable outbound application traffic routing to Azure Virtual Network"
+        $Description = "Para cumplir la linea base de seguridad de Azure las Web App deben enrutar el tráfico de salida a través de VNET"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/a691eacb-474d-47e4-b287-b4813ca44222" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Function apps should enable outbound application traffic routing to Azure Virtual Network
+        # Effect DENY
+        $policyName = "deny-outvnet-funcapp"
+        $displayName = "321) Function apps should enable outbound application traffic routing to Azure Virtual Network"
+        $Description = "Para cumplir la linea base de seguridad de Azure las Azure Function deben enrutar el tráfico de salida a través de VNET"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/32a913ec-5ed7-4b31-a5b0-198450d8fb13" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # App Service app slots should enable outbound application traffic routing to Azure Virtual Network
+        # Effect DENY
+        $policyName = "deny-outvnet-webappslt"
+        $displayName = "322) App Service app slots should enable outbound application traffic routing to Azure Virtual Network"
+        $Description = "Para cumplir la linea base de seguridad de Azure las Web App slots deben enrutar el tráfico de salida a través de VNET"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/f5c0bfb3-acea-47b1-b477-b0edcdf6edc1" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Function app slots should enable outbound application traffic routing to Azure Virtual Network
+        # Effect DENY
+        $policyName = "deny-outvnet-funcappslt"
+        $displayName = "323) Function app slots should enable outbound application traffic routing to Azure Virtual Network"
+        $Description = "Para cumplir la linea base de seguridad de Azure las Azure Function slots deben enrutar el tráfico de salida a través de VNET"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/75c42c42-dfb3-453d-8fd5-9f978e1b1106" $Description $policyName $scope $displayName "Y" "Deny"
+
+        # Azure Data Factory should use private link
+        # Effect AuditIfNotExists
+        $policyName = "audit-plink-dtfy"
+        $displayName = "324) Azure Data Factory should use private link"
+        $Description = "Para cumplir la linea base de seguridad de Azure los Data Factory deben estar conectados a una VNET"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/8b0323be-cc25-4b61-935d-002c3798c6ea" $Description $policyName $scope $displayName "Y" 
+
+        # Azure SQL should disable or enforce restrictions for Outbound networking DENY
+        $policyName = "deny-outbound-asql"
+        $displayName = "325) Azure SQL should disable or enforce restrictions for Outbound networking"
+        $Description = "Para cumplir la linea base de seguridad de Azure las bases de datos Azure SQL deben tener restringido el trafico de salida"
+        ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/eae5dab1-5078-4686-a091-fce0e1e13d3b" $Description $policyName $scope $displayName "Y" "Deny"
+        
     }
 }
 Catch
