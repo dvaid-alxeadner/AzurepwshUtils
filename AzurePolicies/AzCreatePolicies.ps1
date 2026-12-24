@@ -881,7 +881,7 @@ try {
        
         # Azure Event Grid topics should disable public network access
         # Effect DENY
-        $policyName = "audit-pubaccess-egridtop"
+        $policyName = "deny-pubaccess-egridtop"
         $displayName = "100) Azure Event Grid topics should disable public network access"
         $Description = "Para cumplir la linea base de seguridad de Azure los Event Grid Topics deben deben tener deshabilitado el acceso publico"
         ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/1adadefe-5f21-44f7-b931-a59b54ccdb45" $Description $policyName $scope $displayName "Y" "Deny"
@@ -916,7 +916,7 @@ try {
 
         # Azure Event Grid domains should disable public network access
         # Effect DENY
-        $policyName = "audit-pubaccess-egriddom"
+        $policyName = "deny-pubaccess-egriddom"
         $displayName = "105) Azure Event Grid domains should disable public network access"
         $Description = "Para cumplir la linea base de seguridad de Azure los Event Grid Domains deben deben tener deshabilitado el acceso publico"
         ManageAzPolicy "/providers/Microsoft.Authorization/policyDefinitions/f8f774be-6aee-492a-9e29-486ef81f3a68" $Description $policyName $scope $displayName "Y" "Deny"
